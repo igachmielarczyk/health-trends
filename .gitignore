@@ -1,0 +1,40 @@
+# ===== 1. Generated: can be recreated with a command =====
+
+# Dependencies (recreated by `pnpm install`)
+node_modules/
+
+# Nuxt build output and caches (recreated by `nuxt dev` / `nuxt build`)
+.nuxt/
+.output/
+.nitro/
+.data/
+.cache/
+dist/
+
+# TypeScript incremental build info
+*.tsbuildinfo
+
+# ===== 2. Secrets =====
+.env
+.env.*
+!.env.example
+
+# ===== 3. System files and logs =====
+.DS_Store
+logs/
+*.log
+pnpm-debug.log*
+
+# ===== 4. Project-specific =====
+
+# Real health data exports: personal data, never commit
+export.xml
+export_cda.xml
+apple_health_export/
+*.zip
+
+# Private notes and plan
+.claude/
+claude*
+!CLAUDE.md
+PLAN.md
