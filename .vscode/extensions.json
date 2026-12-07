@@ -2,6 +2,7 @@
   "recommendations": [
     "esbenp.prettier-vscode",
     "Vue.volar",
-    "EditorConfig.EditorConfig"
+    "EditorConfig.EditorConfig",
+    "dbaeumer.vscode-eslint"
   ]
 }

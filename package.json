@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "pnpm --filter @health-trends/web dev",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "lint": "pnpm --filter @health-trends/web lint"
   },
   "license": "ISC",
   "packageManager": "pnpm@10.30.3",
