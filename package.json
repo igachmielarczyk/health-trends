@@ -1,0 +1,11 @@
+{
+  "name": "health-trends",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Health data import & trend dashboard: Nuxt, Drizzle, BullMQ",
+  "scripts": {
+    "dev": "pnpm --filter @health-trends/web dev"
+  },
+  "license": "ISC",
+  "packageManager": "pnpm@10.30.3"
+}
