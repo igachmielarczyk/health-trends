@@ -5,6 +5,12 @@
   "description": "Health data import & trend dashboard: Nuxt, Drizzle, BullMQ",
   "scripts": {
     "dev": "pnpm --filter @health-trends/web dev",
+    "db:up": "docker compose -f infra/docker-compose.yml up -d",
+    "db:down": "docker compose -f infra/docker-compose.yml down",
+    "db:generate": "pnpm --filter @health-trends/database db:generate",
+    "db:migrate": "pnpm --filter @health-trends/database db:migrate",
+    "db:seed": "pnpm --filter @health-trends/database db:seed",
+    "typecheck": "pnpm --filter @health-trends/database typecheck",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "lint": "pnpm --filter @health-trends/web lint"

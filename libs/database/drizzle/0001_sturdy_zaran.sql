@@ -1,0 +1,1 @@
+CREATE UNIQUE INDEX "measurements_parameter_time_idx" ON "measurements" USING btree ("parameter_id","measured_at");
