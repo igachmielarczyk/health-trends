@@ -2,6 +2,9 @@
   "name": "@health-trends/database",
   "type": "module",
   "private": true,
+  "exports": {
+    ".": "./src/index.ts"
+  },
   "scripts": {
     "typecheck": "tsc",
     "db:generate": "drizzle-kit generate",

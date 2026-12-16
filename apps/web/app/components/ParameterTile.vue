@@ -4,13 +4,14 @@ const { value, min, max, measuredAt } = defineProps<{
   value: number
   unit: string
   measuredAt?: string
-  min?: number
-  max?: number
+  min?: number | null
+  max?: number | null
 }>()
 
 const isOutOfRange = computed(
   () =>
-    (min !== undefined && value < min) || (max !== undefined && value > max),
+    (min !== undefined && min !== null && value < min) ||
+    (max !== undefined && max !== null && value > max),
 )
 
 const parameterFormatter = new Intl.DateTimeFormat('en-US', {
