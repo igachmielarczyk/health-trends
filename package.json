@@ -11,7 +11,7 @@
     "db:generate": "pnpm --filter @health-trends/database db:generate",
     "db:migrate": "pnpm --filter @health-trends/database db:migrate",
     "db:seed": "pnpm --filter @health-trends/database db:seed",
-    "typecheck": "pnpm --filter @health-trends/database typecheck",
+    "typecheck": "pnpm -r typecheck",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "lint": "pnpm --filter @health-trends/web lint"
