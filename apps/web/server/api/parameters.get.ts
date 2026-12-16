@@ -1,5 +1,5 @@
-import { db, parameters } from '@health-trends/database'
+import { getParameters } from '@health-trends/database'
 
 export default defineEventHandler(async () => {
-  return await db.select().from(parameters)
+  return await getParameters()
 })
