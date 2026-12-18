@@ -26,10 +26,31 @@ const formattedDate = computed(() =>
 </script>
 
 <template>
-  <article>
-    <h3>{{ name }}</h3>
-    <p>{{ value }} {{ unit }}</p>
-    <p v-if="isOutOfRange">Out of range</p>
-    <p v-if="measuredAt">{{ formattedDate }}</p>
-  </article>
+  <UCard
+    :ui="{
+      root: 'ring-primary/20 divide-primary/20',
+      header: 'bg-primary/30',
+    }"
+  >
+    <template #header>
+      <h2 class="text-base font-semibold">{{ name }}</h2>
+    </template>
+
+    <div class="flex justify-between items-center">
+      <p class="flex items-baseline gap-1">
+        <span class="text-2xl text-highlighted font-bold">{{ value }}</span>
+        <span class="text-sm text-muted">{{ unit }}</span>
+      </p>
+      <UBadge
+        v-if="isOutOfRange"
+        color="warning"
+        variant="solid"
+        label="Out of range"
+      />
+    </div>
+
+    <template #footer>
+      <p v-if="measuredAt" class="text-sm text-muted">{{ formattedDate }}</p>
+    </template>
+  </UCard>
 </template>

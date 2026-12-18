@@ -1,26 +1,45 @@
 <script setup lang="ts">
+definePageMeta({ title: 'Dashboard' })
+
 const {
   data: latestMeasurements,
   status,
   error,
+  refresh,
 } = await useFetch('/api/measurements/latest')
 </script>
 
 <template>
   <div>
-    <h1>Dashboard</h1>
     <p v-if="status === 'pending'">Loading</p>
-    <p v-else-if="error">Could not load last measurements</p>
-    <ParameterTile
-      v-for="latestMeasurement in latestMeasurements"
-      v-else
-      :key="latestMeasurement.parameterId"
-      :name="latestMeasurement.name"
-      :value="latestMeasurement.value"
-      :unit="latestMeasurement.unit"
-      :measured-at="latestMeasurement.measuredAt"
-      :min="latestMeasurement.min"
-      :max="latestMeasurement.max"
+    <UAlert
+      v-else-if="error"
+      color="error"
+      variant="subtle"
+      icon="i-lucide-octagon-exclamation-point"
+      title="Could not load last measurements"
+      description="This is a temporary problem on our side. Your data is safe. Please try again in a moment."
+      :actions="[
+        {
+          label: 'Try again',
+          color: 'error',
+          variant: 'outline',
+          icon: 'i-lucide-refresh-cw',
+          onClick: () => refresh(),
+        },
+      ]"
     />
+    <div v-else class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <ParameterTile
+        v-for="latestMeasurement in latestMeasurements"
+        :key="latestMeasurement.parameterId"
+        :name="latestMeasurement.name"
+        :value="latestMeasurement.value"
+        :unit="latestMeasurement.unit"
+        :measured-at="latestMeasurement.measuredAt"
+        :min="latestMeasurement.min"
+        :max="latestMeasurement.max"
+      />
+    </div>
   </div>
 </template>

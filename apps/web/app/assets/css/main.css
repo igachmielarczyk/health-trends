@@ -1,0 +1,16 @@
+@import 'tailwindcss';
+@import '@nuxt/ui';
+
+@theme {
+  --font-sans: 'Roboto', sans-serif;
+  --font-heading: 'Montserrat', sans-serif;
+}
+
+@layer base {
+  h1 {
+    @apply text-xl sm:text-2xl lg:text-3xl font-bold text-highlighted font-heading;
+  }
+  h2 {
+    @apply text-base sm:text-xl lg:text-2xl font-bold text-highlighted font-heading;
+  }
+}

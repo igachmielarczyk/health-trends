@@ -1,8 +1,9 @@
 <template>
-  <div>
+  <UApp>
+    <NuxtLoadingIndicator color="var(--ui-primary)" />
     <NuxtRouteAnnouncer />
     <NuxtLayout>
       <NuxtPage />
     </NuxtLayout>
-  </div>
+  </UApp>
 </template>

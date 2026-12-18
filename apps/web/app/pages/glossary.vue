@@ -1,6 +1,9 @@
+<script setup lang="ts">
+definePageMeta({ title: 'Glossary' })
+</script>
+
 <template>
   <div>
-    <h1>Glossary</h1>
     <dl>
       <dt>TSH (Thyroid-Stimulating Hormone)</dt>
       <dd>
