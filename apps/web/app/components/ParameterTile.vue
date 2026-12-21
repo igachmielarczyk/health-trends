@@ -33,16 +33,27 @@ const formattedDate = computed(() =>
     }"
   >
     <template #header>
-      <h2 class="text-base font-semibold">{{ name }}</h2>
+      <h2 class="text-sm md:text-base font-semibold">{{ name }}</h2>
     </template>
 
-    <div class="flex justify-between items-center">
-      <p class="flex items-baseline gap-1">
-        <span class="text-2xl text-highlighted font-bold">{{ value }}</span>
+    <div class="flex justify-between items-center gap-2">
+      <p class="flex items-baseline gap-2 md:gap-1">
+        <span class="text-xl md:text-2xl text-highlighted font-bold">{{
+          value
+        }}</span>
         <span class="text-sm text-muted">{{ unit }}</span>
       </p>
+      <div v-if="isOutOfRange" class="md:hidden flex items-center">
+        <UIcon
+          name="i-lucide-circle-exclamation-point"
+          class="size-5 text-warning"
+        />
+        <span class="sr-only">Out of range</span>
+      </div>
+
       <UBadge
         v-if="isOutOfRange"
+        class="hidden md:inline-flex"
         color="warning"
         variant="solid"
         label="Out of range"
@@ -50,7 +61,9 @@ const formattedDate = computed(() =>
     </div>
 
     <template #footer>
-      <p v-if="measuredAt" class="text-sm text-muted">{{ formattedDate }}</p>
+      <p v-if="measuredAt" class="text-xs md:text-sm text-muted">
+        {{ formattedDate }}
+      </p>
     </template>
   </UCard>
 </template>

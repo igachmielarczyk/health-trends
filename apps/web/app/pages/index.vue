@@ -13,7 +13,7 @@ const {
   <div>
     <div
       v-if="status === 'pending'"
-      class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"
+      class="grid grid-cols-2 gap-4 lg:grid-cols-3"
     >
       <ParameterTileSkeleton v-for="n in 6" :key="n" />
     </div>
@@ -34,7 +34,7 @@ const {
         },
       ]"
     />
-    <div v-else class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <div v-else class="grid grid-cols-2 gap-4 lg:grid-cols-3">
       <ParameterTile
         v-for="latestMeasurement in latestMeasurements"
         :key="latestMeasurement.parameterId"

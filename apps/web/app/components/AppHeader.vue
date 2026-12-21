@@ -9,7 +9,10 @@ const items: NavigationMenuItem[] = [
 
 <template>
   <header class="flex justify-between items-center pt-4">
-    <NuxtLink to="/" class="text-sm font-bold uppercase tracking-wide">
+    <NuxtLink
+      to="/"
+      class="text-xs md:text-sm font-bold uppercase tracking-wide"
+    >
       Health Trends
     </NuxtLink>
     <UNavigationMenu :items="items" />
