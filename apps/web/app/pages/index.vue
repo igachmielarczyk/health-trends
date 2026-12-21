@@ -6,12 +6,17 @@ const {
   status,
   error,
   refresh,
-} = await useFetch('/api/measurements/latest')
+} = useLazyFetch('/api/measurements/latest')
 </script>
 
 <template>
   <div>
-    <p v-if="status === 'pending'">Loading</p>
+    <div
+      v-if="status === 'pending'"
+      class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"
+    >
+      <ParameterTileSkeleton v-for="n in 6" :key="n" />
+    </div>
     <UAlert
       v-else-if="error"
       color="error"
