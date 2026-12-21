@@ -1,6 +1,13 @@
 <script setup lang="ts">
 definePageMeta({ title: 'Glossary' })
 
+useSeoMeta({
+  description:
+    'Plain-language explanations of common health parameters, including TSH, ferritin, glucose, heart rate, sleep and steps, with typical ranges.',
+  ogDescription:
+    'Plain-language explanations of common health parameters, including TSH, ferritin, glucose, heart rate, sleep and steps, with typical ranges.',
+})
+
 interface GlossaryItem {
   name: string
   notes: string[]

@@ -1,9 +1,19 @@
 <script setup lang="ts">
 const route = useRoute()
 
+const formatTitle = (t?: string) =>
+  t ? `${t} · Health Trends` : 'Health Trends'
+
 useHead({
   title: () => route.meta.title,
-  titleTemplate: (t) => (t ? `${t} · Health Trends` : 'Health Trends'),
+  titleTemplate: formatTitle,
+})
+
+useSeoMeta({
+  ogSiteName: 'Health Trends',
+  ogTitle: () => formatTitle(route.meta.title),
+  ogType: 'website',
+  twitterCard: 'summary',
 })
 </script>
 

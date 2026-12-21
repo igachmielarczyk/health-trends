@@ -1,6 +1,13 @@
 <script setup lang="ts">
 definePageMeta({ title: 'Dashboard' })
 
+useSeoMeta({
+  description:
+    'See your latest health measurements at a glance, from ferritin and TSH to sleep and steps, with out-of-range values highlighted.',
+  ogDescription:
+    'See your latest health measurements at a glance, from ferritin and TSH to sleep and steps, with out-of-range values highlighted.',
+})
+
 const {
   data: latestMeasurements,
   status,
