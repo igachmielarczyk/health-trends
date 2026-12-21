@@ -24,7 +24,7 @@ importers:
         specifier: ^4.7.1
         version: 4.7.1(@babel/plugin-syntax-jsx@7.29.17(@babel/core@7.29.17))(@babel/plugin-syntax-typescript@7.29.17(@babel/core@7.29.17))(@oxc-project/types@0.160.0)(@types/node@26.6.12)(@vue/compiler-sfc@3.5.47)(acorn@8.19.0)(bare-buffer@3.7.4)(confbox@0.3.2)(db0@0.3.4(drizzle-orm@0.45.4(@types/pg@8.23.1)(pg@8.23.1)))(dotenv@17.4.2)(drizzle-orm@0.45.4(@types/pg@8.23.1)(pg@8.23.1))(esbuild@0.28.2)(eslint@10.16.0(jiti@2.7.0))(giget@3.3.1)(lightningcss@1.33.0)(mlly@1.8.2)(optionator@0.9.4)(rolldown@1.3.4)(rollup-plugin-visualizer@7.3.0(rolldown@1.3.4)(rollup@4.69.3))(rollup@4.69.3)(srvx@1.0.8)(terser@5.51.4)(tsx@4.23.16)(typescript@6.0.3)(vite@8.4.1(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(vue-tsc@3.4.2(typescript@6.0.3))(yaml@2.9.1)
       nuxt-auth-utils:
-        specifier: 0.6.5
+        specifier: ^0.6.5
         version: 0.6.5(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.1)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(rolldown@1.3.4)(unplugin@3.7.0(esbuild@0.28.2)(rolldown@1.3.4)(rollup@4.69.3)(vite@8.4.1(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1)))
       tailwindcss:
         specifier: ^4.3.5
@@ -35,6 +35,9 @@ importers:
       vue-router:
         specifier: ^5.5.3
         version: 5.6.1(@vue/compiler-sfc@3.5.47)(esbuild@0.28.2)(rolldown@1.3.4)(rollup@4.69.3)(vite@8.4.1(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))(vue@3.5.47(typescript@6.0.3))
+      zod:
+        specifier: ^4.6.7
+        version: 4.6.7
     devDependencies:
       '@nuxt/eslint':
         specifier: ^1.17.0
@@ -58,6 +61,9 @@ importers:
         specifier: ^8.23.1
         version: 8.23.1
     devDependencies:
+      '@adonisjs/hash':
+        specifier: 9.1.1
+        version: 9.1.1
       '@types/node':
         specifier: ^24.19.5
         version: 24.19.5

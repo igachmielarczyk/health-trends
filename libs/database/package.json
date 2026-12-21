@@ -9,6 +9,7 @@
     "typecheck": "tsc",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
+    "db:studio": "drizzle-kit studio",
     "db:seed": "tsx --env-file=../../.env src/seed.ts"
   },
   "dependencies": {
@@ -16,6 +17,7 @@
     "pg": "^8.23.1"
   },
   "devDependencies": {
+    "@adonisjs/hash": "9.1.1",
     "@types/node": "^24.19.5",
     "@types/pg": "^8.23.1",
     "drizzle-kit": "^0.31.11",

@@ -1,4 +1,12 @@
-import { db, parameters, measurements } from './index'
+import { db, parameters, measurements, users } from './index'
+import { Hash } from '@adonisjs/hash'
+import { Scrypt } from '@adonisjs/hash/drivers/scrypt'
+
+const DEMO_EMAIL = 'demo@healthtrends.dev'
+const DEMO_PASSWORD = 'demo1234'
+
+const hash = new Hash(new Scrypt({}))
+const demoPasswordHash = await hash.make(DEMO_PASSWORD)
 
 const MEASUREMENTS_DAYS = 365
 
@@ -43,6 +51,18 @@ const measurementsRows = [
   ...generateMeasurements('tsh', 0.8, 4.5, 180, randomDecimal),
   ...generateMeasurements('ferritin', 8, 160, 180, randomInt),
 ]
+
+const usersInserted = await db
+  .insert(users)
+  .values([{ email: DEMO_EMAIL, passwordHash: demoPasswordHash }])
+  .onConflictDoNothing()
+  .returning()
+
+console.log(
+  usersInserted.length > 0
+    ? `Demo user ${DEMO_EMAIL} added`
+    : `Demo user ${DEMO_EMAIL} already existed`,
+)
 
 await db
   .insert(parameters)

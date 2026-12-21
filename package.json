@@ -10,6 +10,7 @@
     "db:psql": "docker compose -f infra/docker-compose.yml exec db psql -U health_trends",
     "db:generate": "pnpm --filter @health-trends/database db:generate",
     "db:migrate": "pnpm --filter @health-trends/database db:migrate",
+    "db:studio": "pnpm --filter @health-trends/database db:studio",
     "db:seed": "pnpm --filter @health-trends/database db:seed",
     "typecheck": "pnpm -r typecheck",
     "format": "prettier --write .",
